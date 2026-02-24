@@ -3,326 +3,192 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jules - Your AI Software Engineer</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Google Jules - Your AI Task Companion</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
-        body {
-            font-family: 'Inter', sans-serif;
-        }
-        .google-blue { color: #4285F4; }
-        .google-red { color: #EA4335; }
-        .google-yellow { color: #FBBC05; }
-        .google-green { color: #34A853; }
-        .bg-google-blue { background-color: #4285F4; }
-        .btn-hover:hover { transform: translateY(-2px); transition: transform 0.2s; }
-        .fade-in { animation: fadeIn 0.8s ease-out forwards; opacity: 0; }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .delay-1 { animation-delay: 0.2s; }
-        .delay-2 { animation-delay: 0.4s; }
-    </style>
 </head>
-<body class="bg-white text-gray-900">
-    <div id="app">
-        <!-- Content will be added in subsequent steps -->
-        <header class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
-            <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-                <div class="flex items-center space-x-2">
-                    <div class="w-8 h-8 bg-google-blue rounded-lg flex items-center justify-center text-white font-bold">J</div>
-                    <span class="text-xl font-bold tracking-tight">Jules</span>
+<body class="dark-theme">
+    <header class="glass-header">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-j">J</span>
+                <span class="logo-text">Jules</span>
+            </div>
+            <nav>
+                <a href="#how-it-works">仕組み</a>
+                <a href="#demos">デモ</a>
+                <a href="#use-cases">ユースケース</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Section 1: Hero -->
+        <section id="hero" class="hero-section fade-in-section">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Google Julesを、<br><span class="highlight">触ってわかったこと</span></h1>
+                    <p class="hero-subtitle">プロンプト → PR → レビュー、までを“作業”してくれる相棒</p>
+                    <div class="hero-btns">
+                        <a href="#how-it-works" class="btn btn-primary">タスクの流れを見る</a>
+                        <a href="#demos" class="btn btn-secondary">ミニデモを試す</a>
+                    </div>
                 </div>
-                <nav class="hidden md:flex space-x-8 text-sm font-medium">
-                    <a href="#" class="text-gray-600 hover:text-gray-900 transition-colors">概要</a>
-                    <a href="#demos" class="text-gray-600 hover:text-gray-900 transition-colors">デモ</a>
-                    <a href="#features" class="text-gray-600 hover:text-gray-900 transition-colors">機能</a>
-                </nav>
-                <div class="flex items-center space-x-4">
-                    <button class="text-sm font-medium text-gray-600 hover:text-gray-900">ログイン</button>
-                    <button class="bg-black text-white px-5 py-2.5 rounded-full text-sm font-medium btn-hover shadow-lg shadow-black/10">使ってみる</button>
+                <div class="hero-visual">
+                    <!-- Simple SVG Illustration of an Agent -->
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#1e3a8a;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <circle cx="100" cy="100" r="80" fill="url(#grad1)" opacity="0.2" />
+                        <rect x="60" y="60" width="80" height="80" rx="15" fill="url(#grad1)" />
+                        <circle cx="85" cy="90" r="5" fill="white" />
+                        <circle cx="115" cy="90" r="5" fill="white" />
+                        <path d="M 80 120 Q 100 135 120 120" stroke="white" stroke-width="4" fill="none" stroke-linecap="round" />
+                        <circle cx="100" cy="100" r="95" stroke="#3b82f6" stroke-width="2" fill="none" stroke-dasharray="10 5" opacity="0.5">
+                            <animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="20s" repeatCount="indefinite" />
+                        </circle>
+                    </svg>
                 </div>
             </div>
-        </header>
+        </section>
 
-        <main class="pt-24">
-            <section class="relative py-24 px-6 overflow-hidden">
-                <!-- Background decorative elements -->
-                <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[600px] bg-gradient-to-b from-blue-50/50 to-transparent -z-10 rounded-full blur-3xl"></div>
-
-                <div class="max-w-4xl mx-auto text-center">
-                    <div class="inline-flex items-center space-x-2 bg-blue-50 text-google-blue px-3 py-1 rounded-full text-xs font-bold mb-8">
-                        <span class="relative flex h-2 w-2">
-                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
-                            <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
-                        </span>
-                        <span>Google Labs Public Beta</span>
-                    </div>
-                    <h1 class="text-5xl md:text-8xl font-black mb-8 tracking-tighter leading-[1.1] fade-in">
-                        コードを書くだけじゃない。<br>
-                        <span class="bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-purple-500 to-red-500">
-                            未来をビルドする。
-                        </span>
-                    </h1>
-                    <p class="text-xl md:text-2xl text-gray-600 mb-12 leading-relaxed max-w-3xl mx-auto font-light fade-in delay-1">
-                        Julesは、あなたのリポジトリに深く潜り込み、文脈を理解し、自律的に思考するAIソフトウェアエンジニアです。
-                        シューティングゲームからニュースサイトまで、あらゆるものを形にします。
-                    </p>
-                    <div class="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-6">
-                        <a href="#demos" class="w-full sm:w-auto bg-google-blue text-white px-10 py-5 rounded-2xl font-bold text-lg btn-hover shadow-xl shadow-blue-200">
-                            デモを体験する
-                        </a>
-                        <a href="https://blog.google/innovation-and-ai/models-and-research/google-labs/jules/" target="_blank" class="w-full sm:w-auto border border-gray-200 bg-white text-gray-900 px-10 py-5 rounded-2xl font-bold text-lg btn-hover shadow-sm">
-                            技術ブログを読む
-                        </a>
-                    </div>
-                </div>
-            </section>
-
-            <section id="features" class="py-24 bg-white px-6">
-                <div class="max-w-7xl mx-auto">
-                    <div class="text-center mb-16">
-                        <h2 class="text-4xl font-bold tracking-tight mb-4">ただのチャットAIではありません。</h2>
-                        <p class="text-gray-600 max-w-2xl mx-auto text-lg">Julesは、エンジニアのワークフローに完全に統合された「実働型」のエージェントです。</p>
-                    </div>
-                    <div class="grid md:grid-cols-3 gap-12">
-                        <div class="space-y-4">
-                            <div class="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center text-google-blue">
-                                <i data-lucide="layers"></i>
-                            </div>
-                            <h3 class="text-xl font-bold">全コードベースの理解</h3>
-                            <p class="text-gray-600">巨大なプロジェクトでも、ファイル間の依存関係を正確に把握し、最適な変更を提案します。</p>
+        <!-- Section 2: How tasks work -->
+        <section id="how-it-works" class="how-section fade-in-section">
+            <div class="container">
+                <h2 class="section-title">タスクの流れ</h2>
+                <div class="timeline-container">
+                    <div class="timeline-nav">
+                        <div class="timeline-item active" data-step="1">
+                            <div class="timeline-icon"><i data-lucide="message-square"></i></div>
+                            <span>1. 指示を出す</span>
                         </div>
-                        <div class="space-y-4">
-                            <div class="w-12 h-12 bg-green-100 rounded-2xl flex items-center justify-center text-google-green">
-                                <i data-lucide="test-tube"></i>
-                            </div>
-                            <h3 class="text-xl font-bold">テストの自動生成</h3>
-                            <p class="text-gray-600">書いたコードが正しく動くか、自らテストを書いて検証。品質の低いコードは提出しません。</p>
+                        <div class="timeline-item" data-step="2">
+                            <div class="timeline-icon"><i data-lucide="git-pull-request"></i></div>
+                            <span>2. PRを出力</span>
                         </div>
-                        <div class="space-y-4">
-                            <div class="w-12 h-12 bg-purple-100 rounded-2xl flex items-center justify-center text-purple-600">
-                                <i data-lucide="zap"></i>
-                            </div>
-                            <h3 class="text-xl font-bold">非同期実行</h3>
-                            <p class="text-gray-600">クラウド上の専用VMで作業するため、ローカル環境を汚さず、複数のタスクを並行処理できます。</p>
+                        <div class="timeline-item" data-step="3">
+                            <div class="timeline-icon"><i data-lucide="bell"></i></div>
+                            <span>3. 通知が届く</span>
+                        </div>
+                    </div>
+                    <div class="timeline-content">
+                        <div id="timeline-card" class="glass-card">
+                            <h3 id="card-title">Initial Prompt</h3>
+                            <p id="card-desc">「このバグを直して」「新しい機能をこのページに追加して」といった、自然な言葉での指示からすべてが始まります。</p>
                         </div>
                     </div>
                 </div>
-            </section>
+            </div>
+        </section>
 
-            <section id="demos" class="py-24 bg-gray-50 px-6">
-                <div class="max-w-6xl mx-auto">
-                    <h2 class="text-3xl font-bold mb-12 text-center">Julesが作れるもの</h2>
-                    <div class="grid md:grid-cols-2 gap-8">
-                        <!-- Shooting Game Placeholder -->
-                        <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100">
-                            <h3 class="text-2xl font-bold mb-4 flex items-center">
-                                <i data-lucide="crosshair" class="mr-2 text-red-500"></i> シューティングゲーム
-                            </h3>
-                            <p class="text-gray-600 mb-6">Julesは複雑なゲームロジックも瞬時に構築。コード内のバグを撃ち抜くミニゲームを体験してください。</p>
-                            <div id="game-container" class="aspect-video bg-gray-900 rounded-xl relative overflow-hidden flex items-center justify-center">
-                                <button onclick="startGame()" class="bg-white text-black px-6 py-3 rounded-full font-bold">ゲームを開始</button>
-                            </div>
+        <!-- Section 3: Demo 1 (Shooting Game) -->
+        <section id="demos" class="demo-section fade-in-section">
+            <div class="container">
+                <h2 class="section-title">“作れちゃう”デモ その1</h2>
+                <div class="demo-grid">
+                    <div class="demo-info">
+                        <h3>ミニシューティング</h3>
+                        <p>Julesは、Canvasを使ったゲームロジックの実装も得意です。UIの構築からロジックまで、一貫してPRで提案できます。</p>
+                        <div class="keyboard-hint">
+                            <span><kbd>←</kbd><kbd>→</kbd> / <kbd>A</kbd><kbd>D</kbd> : 移動</span>
+                            <span><kbd>Space</kbd> : 弾を撃つ</span>
                         </div>
+                        <div id="game-stats">
+                            Score: <span id="score-val">0</span>
+                        </div>
+                        <button id="reset-game" class="btn btn-secondary btn-sm">リセット</button>
+                    </div>
+                    <div class="demo-visual">
+                        <div id="canvas-wrapper" class="glass-panel">
+                            <canvas id="shooting-canvas"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-                        <!-- News Page Placeholder -->
-                        <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100">
-                            <h3 class="text-2xl font-bold mb-4 flex items-center">
-                                <i data-lucide="newspaper" class="mr-2 text-blue-500"></i> ニュースページ
-                            </h3>
-                            <p class="text-gray-600 mb-6">構造化された情報の整理と、美しいレイアウトの生成も得意です。最新のテックニュースをお届けします。</p>
-                            <div id="news-container" class="aspect-video bg-gray-100 rounded-xl overflow-hidden p-4">
-                                <div class="animate-pulse space-y-4">
-                                    <div class="h-4 bg-gray-300 rounded w-3/4"></div>
-                                    <div class="space-y-2">
-                                        <div class="h-4 bg-gray-300 rounded"></div>
-                                        <div class="h-4 bg-gray-300 rounded w-5/6"></div>
+        <!-- Section 4: Demo 2 (News Generator) -->
+        <section id="news-demo" class="demo-section fade-in-section">
+            <div class="container">
+                <h2 class="section-title">“作れちゃう”デモ その2</h2>
+                <div class="demo-grid">
+                    <div class="demo-visual">
+                        <div class="news-form-container glass-panel">
+                            <form id="news-form">
+                                <div class="form-group">
+                                    <label>タイトル</label>
+                                    <input type="text" id="news-title" placeholder="例: Julesが進化しました" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>概要</label>
+                                    <textarea id="news-desc" placeholder="ニュースの内容を短く入力..." required></textarea>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>タグ</label>
+                                        <input type="text" id="news-tag" placeholder="Tech, Release..." required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>重要度 (1-5)</label>
+                                        <input type="number" id="news-priority" min="1" max="5" value="3" required>
                                     </div>
                                 </div>
-                            </div>
-                            <button onclick="generateNews()" class="mt-4 text-google-blue font-bold flex items-center hover:underline">
-                                ニュースを生成する <i data-lucide="chevron-right" class="ml-1 w-4 h-4"></i>
-                            </button>
+                                <button type="submit" class="btn btn-primary btn-full">ニュースを追加</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="demo-info">
+                        <h3>ニュースページ生成</h3>
+                        <p>フォームから入力した情報を元に、動的にカードを生成します。重要度順にソートして、整理された情報を提示することも可能です。</p>
+                        <div id="news-list" class="news-list">
+                            <!-- News cards will be added here -->
                         </div>
                     </div>
                 </div>
-            </section>
-        </main>
+            </div>
+        </section>
 
-        <footer class="py-10 text-center text-gray-500 text-sm border-t border-gray-100 mt-20">
-            <p>&copy; 2025 Google Labs - Jules. Built with passion by Jules.</p>
-        </footer>
-    </div>
-
-    <script>
-        lucide.createIcons();
-
-        // --- Shooting Game Logic ---
-        function startGame() {
-            const container = document.getElementById('game-container');
-            container.innerHTML = '<canvas id="gameCanvas" width="800" height="600" class="w-full h-full"></canvas><div id="score" class="absolute top-4 left-4 text-white font-bold text-xl">Bugs Fixed: 0</div>';
-
-            const canvas = document.getElementById('gameCanvas');
-            const ctx = canvas.getContext('2d');
-            const scoreElement = document.getElementById('score');
-
-            let score = 0;
-            let player = { x: 400, y: 550, width: 40, height: 40 };
-            let bullets = [];
-            let enemies = [];
-            let particles = [];
-            let lastSpawn = 0;
-            let gameOver = false;
-
-            function spawnEnemy() {
-                const x = Math.random() * (canvas.width - 40);
-                enemies.push({ x: x, y: -40, width: 30, height: 30, speed: 2 + Math.random() * 2 });
-            }
-
-            function update() {
-                if (gameOver) return;
-
-                // Move bullets
-                bullets.forEach((b, i) => {
-                    b.y -= 7;
-                    if (b.y < 0) bullets.splice(i, 1);
-                });
-
-                // Move enemies
-                enemies.forEach((e, i) => {
-                    e.y += e.speed;
-                    if (e.y > canvas.height) {
-                        gameOver = true;
-                        alert("Game Over! Jules missed a bug. Fixed: " + score);
-                        startGame(); // Reset
-                    }
-                });
-
-                // Collision detection
-                bullets.forEach((b, bi) => {
-                    enemies.forEach((e, ei) => {
-                        if (b.x < e.x + e.width && b.x + 5 > e.x && b.y < e.y + e.height && b.y + 10 > e.y) {
-                            bullets.splice(bi, 1);
-                            enemies.splice(ei, 1);
-                            score++;
-                            scoreElement.innerText = "Bugs Fixed: " + score;
-                            // Add particles
-                            for(let i=0; i<10; i++) particles.push({x: e.x + 15, y: e.y + 15, vx: Math.random()*4-2, vy: Math.random()*4-2, life: 20});
-                        }
-                    });
-                });
-
-                // Particles
-                particles.forEach((p, i) => {
-                    p.x += p.vx; p.y += p.vy; p.life--;
-                    if (p.life <= 0) particles.splice(i, 1);
-                });
-
-                if (Date.now() - lastSpawn > 1000) {
-                    spawnEnemy();
-                    lastSpawn = Date.now();
-                }
-            }
-
-            function draw() {
-                ctx.fillStyle = '#0f172a';
-                ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-                // Draw player (Jules Logo style)
-                ctx.fillStyle = '#4285F4';
-                ctx.beginPath();
-                ctx.roundRect(player.x - 20, player.y - 20, 40, 40, 8);
-                ctx.fill();
-                ctx.fillStyle = 'white';
-                ctx.font = 'bold 24px Inter';
-                ctx.fillText('J', player.x - 7, player.y + 8);
-
-                // Draw bullets
-                ctx.fillStyle = '#34A853';
-                bullets.forEach(b => ctx.fillRect(b.x, b.y, 5, 10));
-
-                // Draw enemies (Bugs)
-                ctx.fillStyle = '#EA4335';
-                enemies.forEach(e => {
-                    ctx.beginPath();
-                    ctx.arc(e.x + 15, e.y + 15, 12, 0, Math.PI * 2);
-                    ctx.fill();
-                    // Antennae
-                    ctx.strokeStyle = '#EA4335';
-                    ctx.lineWidth = 2;
-                    ctx.beginPath(); ctx.moveTo(e.x+5, e.y+5); ctx.lineTo(e.x-2, e.y-2); ctx.stroke();
-                    ctx.beginPath(); ctx.moveTo(e.x+25, e.y+5); ctx.lineTo(e.x+32, e.y-2); ctx.stroke();
-                });
-
-                // Draw particles
-                particles.forEach(p => {
-                    ctx.fillStyle = `rgba(52, 168, 83, ${p.life / 20})`;
-                    ctx.fillRect(p.x, p.y, 3, 3);
-                });
-
-                if (!gameOver) requestAnimationFrame(() => { update(); draw(); });
-            }
-
-            window.onkeydown = (e) => {
-                if (e.key === 'ArrowLeft' && player.x > 30) player.x -= 20;
-                if (e.key === 'ArrowRight' && player.x < canvas.width - 30) player.x += 20;
-                if (e.key === ' ' || e.key === 'ArrowUp') bullets.push({ x: player.x - 2.5, y: player.y - 20 });
-            };
-
-            // Touch support
-            canvas.onmousemove = (e) => {
-                const rect = canvas.getBoundingClientRect();
-                player.x = (e.clientX - rect.left) * (canvas.width / rect.width);
-            };
-            canvas.onclick = () => bullets.push({ x: player.x - 2.5, y: player.y - 20 });
-
-            draw();
-        }
-
-        function generateNews() {
-            const container = document.getElementById('news-container');
-            container.classList.remove('bg-gray-100');
-            container.classList.add('bg-white');
-
-            const articles = [
-                { title: "JulesがGoogle Labsから公開", category: "Release", color: "blue", excerpt: "最新の自律型エージェントがついにパブリックベータに。" },
-                { title: "AIエンジニアの未来", category: "Insight", color: "green", excerpt: "コードを書く時代から、指示する時代へ。" },
-                { title: "バグ修正速度が10倍に", category: "Tech", color: "red", excerpt: "Julesを導入したチームの生産性が劇的に向上。" },
-                { title: "マルチファイル開発の極意", category: "Guide", color: "purple", excerpt: "複雑なリポジトリでも迷わない、Julesの思考回路。" }
-            ];
-
-            let html = `
-                <div class="h-full overflow-y-auto">
-                    <div class="flex items-center justify-between mb-4 border-b pb-2">
-                        <span class="font-black text-xl italic tracking-tighter">JULES DAILY</span>
-                        <span class="text-[10px] text-gray-400 font-mono">${new Date().toLocaleDateString()}</span>
+        <!-- Section 5: Use Cases -->
+        <section id="use-cases" class="usecase-section fade-in-section">
+            <div class="container">
+                <h2 class="section-title">Julesの使いどころ</h2>
+                <div class="usecase-grid">
+                    <div class="usecase-card glass-card">
+                        <i data-lucide="layout"></i>
+                        <h4>UI修正のPRを出す</h4>
+                        <p>「このボタンの色を変えて」「スマホで見やすくして」といったUIの微調整を任せられます。</p>
                     </div>
-                    <div class="grid grid-cols-2 gap-3">
-            `;
-
-            articles.forEach(a => {
-                html += `
-                    <div class="border border-gray-100 p-3 rounded-xl hover:border-google-blue transition-colors cursor-pointer group">
-                        <div class="text-[9px] font-bold uppercase tracking-wider text-${a.color}-500 mb-1">${a.category}</div>
-                        <h4 class="text-xs font-bold leading-tight group-hover:text-google-blue">${a.title}</h4>
-                        <p class="text-[10px] text-gray-500 mt-1 line-clamp-2">${a.excerpt}</p>
+                    <div class="usecase-card glass-card">
+                        <i data-lucide="code-2"></i>
+                        <h4>既存コードのリファクタ</h4>
+                        <p>「このファイルをよりクリーンに」「DRY原則に従って整理して」といったリファクタリングも得意です。</p>
                     </div>
-                `;
-            });
-
-            html += `
+                    <div class="usecase-card glass-card">
+                        <i data-lucide="file-text"></i>
+                        <h4>ドキュメント整備</h4>
+                        <p>コードの変更点に基づいたREADMEの更新や、コメントの追加を自動で行います。</p>
                     </div>
-                    <div class="mt-4 pt-2 border-t text-[10px] text-center text-gray-400 italic">
-                        "Generated in 0.4s by Jules"
+                    <div class="usecase-card glass-card">
+                        <i data-lucide="check-circle"></i>
+                        <h4>テストの追加</h4>
+                        <p>新機能に対して、正常系から異常系までのテストケースを自動で生成・追加します。</p>
                     </div>
                 </div>
-            `;
+            </div>
+        </section>
+    </main>
 
-            container.innerHTML = html;
-        }
-    </script>
+    <footer class="fade-in-section">
+        <div class="container">
+            <p>&copy; 2025 Google Jules Demo - <a href="#">ayatabi.net</a></p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
 </body>
 </html>
