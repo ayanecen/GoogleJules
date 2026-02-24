@@ -1,20 +1,16 @@
 # Google Jules Demo Site
 
-Google Julesの機能と可能性を紹介するデモサイトです。
+Google Julesの機能を分かりやすく体験できるデモサイトです。
 
-## GitHub Pagesでの公開手順
+## 公開手順 (GitHub Pages)
 
-1. このリポジトリを自身のGitHubアカウントにフォークまたはクローンします。
-2. GitHubのリポジトリ設定（Settings）を開きます。
-3. 左側のメニューから「Pages」を選択します。
-4. 「Build and deployment」セクションの「Source」で「Deploy from a branch」を選択します。
-5. 「Branch」で `main` ブランチの `/ (root)` フォルダを選択して「Save」をクリックします。
-6. 数分後、提供されたURLでデモサイトが公開されます。
+1. このリポジトリをGitHubにプッシュします。
+2. GitHubリポジトリの **Settings** > **Pages** に移動します。
+3. **Build and deployment** > **Source** で `Deploy from a branch` を選択します。
+4. **Branch** で `main` (または現在のブランチ) の `/ (root)` を選択し、**Save** をクリックします。
+5. 数分後、提供されたURL（`https://<username>.github.io/<repository-name>/`）でサイトが公開されます。
 
-## 技術スタック
-- HTML5 / CSS3 (Vanilla)
-- JavaScript (Vanilla)
-- Lucide Icons (via CDN)
-- Glassmorphism Design
-- Canvas API (Shooting Game Demo)
-- Intersection Observer API (Scroll Animations)
+## 特徴
+- **ビルド不要**: HTML/CSS/JSのみで構成されているため、そのままホスティング可能です。
+- **インタラクティブ**: Julesのタスクフロー、ミニゲーム、ニュース生成デモを体験できます。
+- **レスポンシブ**: ダークモード基調の洗練されたデザインで、モバイルにも対応しています。

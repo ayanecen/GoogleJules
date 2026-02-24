@@ -1,244 +1,223 @@
-document.addEventListener('DOMContentLoaded', () => {
-    // Initialize Lucide Icons
-    lucide.createIcons();
+// 1. Scroll Animations (IntersectionObserver)
+const observerOptions = {
+    threshold: 0.1
+};
 
-    // Intersection Observer for Fade-in Animations
-    const observerOptions = {
-        threshold: 0.1
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
-            }
-        });
-    }, observerOptions);
-
-    document.querySelectorAll('.fade-in-section').forEach(section => {
-        observer.observe(section);
-    });
-
-    // Interactive Timeline
-    const timelineItems = document.querySelectorAll('.timeline-item');
-    const cardTitle = document.getElementById('card-title');
-    const cardDesc = document.getElementById('card-desc');
-
-    const timelineData = {
-        1: {
-            title: 'Initial Prompt',
-            desc: '「このバグを直して」「新しい機能をこのページに追加して」といった、自然な言葉での指示からすべてが始まります。'
-        },
-        2: {
-            title: 'Export to PR',
-            desc: 'Julesがコードベースを解析し、最適な修正をGitHubのプルリクエストとして提案します。差分は人間が確認しやすい形式です。'
-        },
-        3: {
-            title: 'Notification',
-            desc: 'PRの作成やテストの完了、レビューが必要なタイミングで通知が届きます。あなたは確認してマージするだけです。'
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
         }
-    };
-
-    timelineItems.forEach(item => {
-        item.addEventListener('click', () => {
-            // Update active state
-            timelineItems.forEach(i => i.classList.remove('active'));
-            item.classList.add('active');
-
-            // Update card content with a small fade effect
-            const step = item.getAttribute('data-step');
-            const data = timelineData[step];
-
-            const card = document.getElementById('timeline-card');
-            card.style.opacity = 0;
-            card.style.transform = 'translateY(10px)';
-
-            setTimeout(() => {
-                cardTitle.textContent = data.title;
-                cardDesc.textContent = data.desc;
-                card.style.opacity = 1;
-                card.style.transform = 'translateY(0)';
-            }, 200);
-        });
     });
+}, observerOptions);
 
-    // --- Shooting Game Logic ---
-    const canvas = document.getElementById('shooting-canvas');
-    const ctx = canvas.getContext('2d');
-    const scoreVal = document.getElementById('score-val');
-    const resetBtn = document.getElementById('reset-game');
+document.querySelectorAll('section').forEach(section => {
+    observer.observe(section);
+});
 
-    let score = 0;
-    let gameActive = true;
-    let player = { x: 0, y: 0, width: 40, height: 40, speed: 5 };
-    let bullets = [];
-    let enemies = [];
-    let keys = {};
+// 2. Timeline Interaction
+const timelineItems = document.querySelectorAll('.timeline-item');
+const stepTitle = document.getElementById('step-title');
+const stepDesc = document.getElementById('step-desc');
 
-    function initGame() {
-        canvas.width = canvas.parentElement.clientWidth;
-        canvas.height = canvas.parentElement.clientHeight;
-        player.x = canvas.width / 2 - player.width / 2;
-        player.y = canvas.height - player.height - 20;
-        score = 0;
-        scoreVal.textContent = score;
-        bullets = [];
-        enemies = [];
-        gameActive = true;
+const steps = {
+    1: {
+        title: "Initial prompt: 指示を出す",
+        desc: "解決したい課題や実装したい機能を、自然言語でJulesに伝えます。Julesはリポジトリのコンテキストを理解し、最適な実装方針を考えます。"
+    },
+    2: {
+        title: "Export to PR: GitHubにPRとして出力",
+        desc: "コードの変更が完了すると、Julesは自動的にGitHubへプルリクエスト（PR）を作成します。差分（diff）を確認し、変更内容を把握できます。"
+    },
+    3: {
+        title: "Notification: レビュー可能になったら通知",
+        desc: "PRの作成が完了すると通知が届きます。人間がレビューを行い、必要があれば修正を依頼したり、そのままマージしたりできます。"
+    }
+};
+
+timelineItems.forEach(item => {
+    item.addEventListener('click', () => {
+        const step = item.getAttribute('data-step');
+
+        // Update active state
+        timelineItems.forEach(i => i.classList.remove('active'));
+        item.classList.add('active');
+
+        // Update content with animation
+        stepTitle.style.opacity = 0;
+        stepDesc.style.opacity = 0;
+
+        setTimeout(() => {
+            stepTitle.textContent = steps[step].title;
+            stepDesc.textContent = steps[step].desc;
+            stepTitle.style.opacity = 1;
+            stepDesc.style.opacity = 1;
+        }, 200);
+    });
+});
+
+// 3. Mini Shooting Game
+const canvas = document.getElementById('shootingGame');
+const ctx = canvas.getContext('2d');
+const scoreEl = document.getElementById('score');
+const resetBtn = document.getElementById('resetGame');
+
+let score = 0;
+let gameActive = true;
+const player = { x: 300, y: 350, w: 30, h: 30, speed: 5 };
+let bullets = [];
+let enemies = [];
+let keys = {};
+
+window.addEventListener('keydown', e => keys[e.code] = true);
+window.addEventListener('keyup', e => keys[e.code] = false);
+
+function spawnEnemy() {
+    if (!gameActive) return;
+    enemies.push({
+        x: Math.random() * (canvas.width - 30),
+        y: -30,
+        w: 30,
+        h: 30,
+        speed: 1 + Math.random() * 2
+    });
+}
+
+setInterval(spawnEnemy, 1000);
+
+function updateGame() {
+    if (!gameActive) return;
+
+    // Player movement
+    if ((keys['ArrowLeft'] || keys['KeyA']) && player.x > 0) player.x -= player.speed;
+    if ((keys['ArrowRight'] || keys['KeyD']) && player.x < canvas.width - player.w) player.x += player.speed;
+
+    // Shoot
+    if (keys['Space']) {
+        if (bullets.length === 0 || bullets[bullets.length - 1].y < player.y - 20) {
+            bullets.push({ x: player.x + player.w / 2 - 2, y: player.y, w: 4, h: 10 });
+        }
     }
 
-    window.addEventListener('keydown', e => keys[e.code] = true);
-    window.addEventListener('keyup', e => keys[e.code] = false);
+    // Update bullets
+    bullets = bullets.filter(b => b.y > 0);
+    bullets.forEach(b => b.y -= 7);
 
-    function spawnEnemy() {
-        if (!gameActive) return;
-        const width = 30 + Math.random() * 20;
-        enemies.push({
-            x: Math.random() * (canvas.width - width),
-            y: -50,
-            width: width,
-            height: 20,
-            speed: 1 + Math.random() * 2
-        });
-    }
-
-    setInterval(spawnEnemy, 1500);
-
-    function update() {
-        if (!gameActive) return;
-
-        // Player movement
-        if ((keys['ArrowLeft'] || keys['KeyA']) && player.x > 0) player.x -= player.speed;
-        if ((keys['ArrowRight'] || keys['KeyD']) && player.x < canvas.width - player.width) player.x += player.speed;
-
-        // Shooting
-        if (keys['Space']) {
-            if (bullets.length === 0 || bullets[bullets.length - 1].y < player.y - 100) {
-                bullets.push({ x: player.x + player.width / 2 - 2, y: player.y, width: 4, height: 15 });
-            }
+    // Update enemies
+    enemies.forEach((en, index) => {
+        en.y += en.speed;
+        if (en.y > canvas.height) {
+            enemies.splice(index, 1);
+            // gameActive = false; // Optional: Game over
         }
 
-        // Bullets update
-        bullets.forEach((bullet, index) => {
-            bullet.y -= 7;
-            if (bullet.y < 0) bullets.splice(index, 1);
-        });
-
-        // Enemies update
-        enemies.forEach((enemy, index) => {
-            enemy.y += enemy.speed;
-            if (enemy.y > canvas.height) {
+        // Collision with bullets
+        bullets.forEach((b, bIndex) => {
+            if (b.x < en.x + en.w && b.x + b.w > en.x && b.y < en.y + en.h && b.y + b.h > en.y) {
                 enemies.splice(index, 1);
-                // score = Math.max(0, score - 5); // Penalty
-                // scoreVal.textContent = score;
+                bullets.splice(bIndex, 1);
+                score += 10;
+                scoreEl.textContent = `Score: ${score}`;
             }
-
-            // Collision with bullets
-            bullets.forEach((bullet, bIndex) => {
-                if (bullet.x < enemy.x + enemy.width &&
-                    bullet.x + bullet.width > enemy.x &&
-                    bullet.y < enemy.y + enemy.height &&
-                    bullet.y + bullet.height > enemy.y) {
-                    enemies.splice(index, 1);
-                    bullets.splice(bIndex, 1);
-                    score += 10;
-                    scoreVal.textContent = score;
-                }
-            });
         });
-    }
-
-    function draw() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-        // Draw Player (Jules Style)
-        ctx.fillStyle = '#3b82f6';
-        ctx.beginPath();
-        ctx.roundRect(player.x, player.y, player.width, player.height, 10);
-        ctx.fill();
-        ctx.fillStyle = 'white';
-        ctx.font = 'bold 20px sans-serif';
-        ctx.fillText('J', player.x + 13, player.y + 28);
-
-        // Draw Bullets
-        ctx.fillStyle = '#60a5fa';
-        bullets.forEach(bullet => {
-            ctx.fillRect(bullet.x, bullet.y, bullet.width, bullet.height);
-        });
-
-        // Draw Enemies
-        ctx.fillStyle = '#ef4444';
-        enemies.forEach(enemy => {
-            ctx.beginPath();
-            ctx.roundRect(enemy.x, enemy.y, enemy.width, enemy.height, 5);
-            ctx.fill();
-        });
-
-        requestAnimationFrame(() => {
-            update();
-            draw();
-        });
-    }
-
-    initGame();
-    draw();
-
-    resetBtn.addEventListener('click', initGame);
-    window.addEventListener('resize', initGame);
-
-    // --- News Generator Logic ---
-    const newsForm = document.getElementById('news-form');
-    const newsList = document.getElementById('news-list');
-    let newsItems = [];
-
-    newsForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-
-        const title = document.getElementById('news-title').value;
-        const desc = document.getElementById('news-desc').value;
-        const tag = document.getElementById('news-tag').value;
-        const priority = parseInt(document.getElementById('news-priority').value);
-
-        const newsItem = {
-            id: Date.now(),
-            title,
-            desc,
-            tag,
-            priority
-        };
-
-        newsItems.push(newsItem);
-        renderNews();
-        newsForm.reset();
     });
+}
 
-    function renderNews() {
-        // Sort by priority (descending)
-        const sortedItems = [...newsItems].sort((a, b) => b.priority - a.priority);
+function drawGame() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-        newsList.innerHTML = '';
-        sortedItems.forEach(item => {
-            const card = document.createElement('div');
-            card.className = 'news-card';
-            card.innerHTML = `
-                <div class="news-card-header">
-                    <span class="news-tag">${item.tag}</span>
-                    <span class="news-priority">Priority: ${item.priority}</span>
-                </div>
-                <h5>${item.title}</h5>
-                <p>${item.desc}</p>
-            `;
-            newsList.appendChild(card);
-        });
+    // Draw player
+    ctx.fillStyle = '#3b82f6';
+    ctx.fillRect(player.x, player.y, player.w, player.h);
+
+    // Draw bullets
+    ctx.fillStyle = '#fff';
+    bullets.forEach(b => ctx.fillRect(b.x, b.y, b.w, b.h));
+
+    // Draw enemies
+    ctx.fillStyle = '#ef4444';
+    enemies.forEach(en => ctx.fillRect(en.x, en.y, en.w, en.h));
+
+    if (!gameActive) {
+        ctx.fillStyle = 'rgba(0,0,0,0.5)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#fff';
+        ctx.font = '30px Arial';
+        ctx.textAlign = 'center';
+        ctx.fillText('Game Over', canvas.width / 2, canvas.height / 2);
     }
 
-    // Add some initial news
-    newsItems.push({
-        id: 1,
-        title: 'Google Jules パブリックベータ開始',
-        desc: 'タスク完遂型のAIエージェントがついに誰でも試せるようになりました。',
-        tag: 'Release',
-        priority: 5
+    requestAnimationFrame(() => {
+        updateGame();
+        drawGame();
     });
+}
+
+resetBtn.addEventListener('click', () => {
+    score = 0;
+    scoreEl.textContent = 'Score: 0';
+    enemies = [];
+    bullets = [];
+    gameActive = true;
+});
+
+drawGame();
+
+// 4. News Generator
+const newsTitle = document.getElementById('news-title');
+const newsTag = document.getElementById('news-tag');
+const newsPriority = document.getElementById('news-priority');
+const newsDesc = document.getElementById('news-desc');
+const addNewsBtn = document.getElementById('add-news');
+const newsList = document.getElementById('news-list');
+
+let newsItems = [];
+
+function renderNews() {
+    // Sort by priority (descending)
+    newsItems.sort((a, b) => b.priority - a.priority);
+
+    newsList.innerHTML = '';
+    newsItems.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'news-card glass';
+        card.innerHTML = `
+            <span class="tag">${item.tag}</span>
+            <h3>${item.title}</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">Priority: ${item.priority}</p>
+            <p>${item.desc}</p>
+        `;
+        newsList.appendChild(card);
+    });
+}
+
+addNewsBtn.addEventListener('click', () => {
+    const title = newsTitle.value.trim();
+    const tag = newsTag.value.trim() || 'General';
+    const priority = parseInt(newsPriority.value);
+    const desc = newsDesc.value.trim();
+
+    if (!title || !desc) {
+        alert('タイトルと概要を入力してください');
+        return;
+    }
+
+    newsItems.push({ title, tag, priority, desc });
+
+    // Clear inputs
+    newsTitle.value = '';
+    newsTag.value = '';
+    newsDesc.value = '';
+    newsPriority.value = '3';
+
     renderNews();
 });
+
+// Initial news
+newsItems.push({
+    title: "Google Julesが正式発表",
+    tag: "AI",
+    priority: 5,
+    desc: "開発者の作業を劇的に効率化するAIエージェントが登場しました。"
+});
+renderNews();

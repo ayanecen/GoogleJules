@@ -3,192 +3,132 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Google Jules - Your AI Task Companion</title>
+    <title>Google Jules Demo</title>
     <link rel="stylesheet" href="style.css">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
-<body class="dark-theme">
-    <header class="glass-header">
+<body>
+    <section class="hero visible">
         <div class="container">
-            <div class="logo">
-                <span class="logo-j">J</span>
-                <span class="logo-text">Jules</span>
+            <h1>Google Julesを、触ってわかったこと</h1>
+            <p>プロンプト → PR → レビュー、までを“作業”してくれる相棒</p>
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="document.getElementById('how-it-works').scrollIntoView({behavior:'smooth'})">タスクの流れを見る</button>
+                <button class="btn btn-outline" onclick="document.getElementById('demo-shooting').scrollIntoView({behavior:'smooth'})">ミニデモを試す</button>
             </div>
-            <nav>
-                <a href="#how-it-works">仕組み</a>
-                <a href="#demos">デモ</a>
-                <a href="#use-cases">ユースケース</a>
-            </nav>
         </div>
-    </header>
+    </section>
 
-    <main>
-        <!-- Section 1: Hero -->
-        <section id="hero" class="hero-section fade-in-section">
-            <div class="container">
-                <div class="hero-content">
-                    <h1 class="hero-title">Google Julesを、<br><span class="highlight">触ってわかったこと</span></h1>
-                    <p class="hero-subtitle">プロンプト → PR → レビュー、までを“作業”してくれる相棒</p>
-                    <div class="hero-btns">
-                        <a href="#how-it-works" class="btn btn-primary">タスクの流れを見る</a>
-                        <a href="#demos" class="btn btn-secondary">ミニデモを試す</a>
-                    </div>
+    <section id="how-it-works" class="container">
+        <h2 style="text-align: center; margin-bottom: 40px;">How tasks work</h2>
+        <div class="timeline-container">
+            <div class="timeline">
+                <div class="timeline-item glass active" data-step="1">
+                    <h3><i data-lucide="message-square"></i> Initial prompt</h3>
+                    <p>指示を出す</p>
                 </div>
-                <div class="hero-visual">
-                    <!-- Simple SVG Illustration of an Agent -->
-                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1" />
-                                <stop offset="100%" style="stop-color:#1e3a8a;stop-opacity:1" />
-                            </linearGradient>
-                        </defs>
-                        <circle cx="100" cy="100" r="80" fill="url(#grad1)" opacity="0.2" />
-                        <rect x="60" y="60" width="80" height="80" rx="15" fill="url(#grad1)" />
-                        <circle cx="85" cy="90" r="5" fill="white" />
-                        <circle cx="115" cy="90" r="5" fill="white" />
-                        <path d="M 80 120 Q 100 135 120 120" stroke="white" stroke-width="4" fill="none" stroke-linecap="round" />
-                        <circle cx="100" cy="100" r="95" stroke="#3b82f6" stroke-width="2" fill="none" stroke-dasharray="10 5" opacity="0.5">
-                            <animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="20s" repeatCount="indefinite" />
-                        </circle>
-                    </svg>
+                <div class="timeline-item glass" data-step="2">
+                    <h3><i data-lucide="git-pull-request"></i> Export to PR</h3>
+                    <p>GitHubにPRとして出力</p>
+                </div>
+                <div class="timeline-item glass" data-step="3">
+                    <h3><i data-lucide="bell"></i> Notification</h3>
+                    <p>レビュー可能になったら通知</p>
                 </div>
             </div>
-        </section>
+            <div class="info-card glass" id="step-info">
+                <h3 id="step-title">Initial prompt: 指示を出す</h3>
+                <p id="step-desc">解決したい課題や実装したい機能を、自然言語でJulesに伝えます。Julesはリポジトリのコンテキストを理解し、最適な実装方針を考えます。</p>
+            </div>
+        </div>
+    </section>
 
-        <!-- Section 2: How tasks work -->
-        <section id="how-it-works" class="how-section fade-in-section">
-            <div class="container">
-                <h2 class="section-title">タスクの流れ</h2>
-                <div class="timeline-container">
-                    <div class="timeline-nav">
-                        <div class="timeline-item active" data-step="1">
-                            <div class="timeline-icon"><i data-lucide="message-square"></i></div>
-                            <span>1. 指示を出す</span>
-                        </div>
-                        <div class="timeline-item" data-step="2">
-                            <div class="timeline-icon"><i data-lucide="git-pull-request"></i></div>
-                            <span>2. PRを出力</span>
-                        </div>
-                        <div class="timeline-item" data-step="3">
-                            <div class="timeline-icon"><i data-lucide="bell"></i></div>
-                            <span>3. 通知が届く</span>
-                        </div>
-                    </div>
-                    <div class="timeline-content">
-                        <div id="timeline-card" class="glass-card">
-                            <h3 id="card-title">Initial Prompt</h3>
-                            <p id="card-desc">「このバグを直して」「新しい機能をこのページに追加して」といった、自然な言葉での指示からすべてが始まります。</p>
-                        </div>
-                    </div>
+    <section id="demo-shooting" class="container">
+        <div class="game-container">
+            <h2 style="margin-bottom: 20px;">“作れちゃう”デモ その1: ミニシューティング</h2>
+            <p style="color: var(--text-muted); margin-bottom: 20px;">Julesはこういうフロントの実装もPRで持ってこれる</p>
+            <canvas id="shootingGame" width="600" height="400" class="glass"></canvas>
+            <div class="game-controls">
+                <div id="score">Score: 0</div>
+                <button class="btn btn-outline" id="resetGame">Reset Game</button>
+            </div>
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 10px;">[矢印/WASD] 移動 | [SPACE] 弾を発射</p>
+        </div>
+    </section>
+
+    <section id="demo-news" class="container">
+        <h2 style="text-align: center; margin-bottom: 20px;">“作れちゃう”デモ その2: ニュースページ生成</h2>
+        <p style="text-align: center; color: var(--text-muted); margin-bottom: 40px;">ニュースページだって作れちゃう</p>
+
+        <div class="news-form glass">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>タイトル</label>
+                    <input type="text" id="news-title" placeholder="注目のニュースタイトル">
+                </div>
+                <div class="form-group">
+                    <label>タグ</label>
+                    <input type="text" id="news-tag" placeholder="Tech, AI, etc.">
+                </div>
+                <div class="form-group">
+                    <label>重要度 (1-5)</label>
+                    <select id="news-priority">
+                        <option value="1">1 (低)</option>
+                        <option value="2">2</option>
+                        <option value="3" selected>3</option>
+                        <option value="4">4</option>
+                        <option value="5">5 (高)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>概要</label>
+                    <textarea id="news-desc" placeholder="ニュースの詳細を記入..."></textarea>
                 </div>
             </div>
-        </section>
+            <button class="btn btn-primary" style="margin-top: 20px; width: 100%;" id="add-news">追加</button>
+        </div>
 
-        <!-- Section 3: Demo 1 (Shooting Game) -->
-        <section id="demos" class="demo-section fade-in-section">
-            <div class="container">
-                <h2 class="section-title">“作れちゃう”デモ その1</h2>
-                <div class="demo-grid">
-                    <div class="demo-info">
-                        <h3>ミニシューティング</h3>
-                        <p>Julesは、Canvasを使ったゲームロジックの実装も得意です。UIの構築からロジックまで、一貫してPRで提案できます。</p>
-                        <div class="keyboard-hint">
-                            <span><kbd>←</kbd><kbd>→</kbd> / <kbd>A</kbd><kbd>D</kbd> : 移動</span>
-                            <span><kbd>Space</kbd> : 弾を撃つ</span>
-                        </div>
-                        <div id="game-stats">
-                            Score: <span id="score-val">0</span>
-                        </div>
-                        <button id="reset-game" class="btn btn-secondary btn-sm">リセット</button>
-                    </div>
-                    <div class="demo-visual">
-                        <div id="canvas-wrapper" class="glass-panel">
-                            <canvas id="shooting-canvas"></canvas>
-                        </div>
-                    </div>
-                </div>
+        <div class="news-list" id="news-list">
+            <!-- News cards will be added here -->
+        </div>
+    </section>
+
+    <section id="use-cases" class="container">
+        <h2 style="text-align: center;">使いどころ</h2>
+        <div class="cards-grid">
+            <div class="use-case-card glass">
+                <i data-lucide="layout"></i>
+                <h3>UI修正</h3>
+                <p>デザインの微調整や新しいコンポーネントの追加をまとめて依頼。</p>
             </div>
-        </section>
-
-        <!-- Section 4: Demo 2 (News Generator) -->
-        <section id="news-demo" class="demo-section fade-in-section">
-            <div class="container">
-                <h2 class="section-title">“作れちゃう”デモ その2</h2>
-                <div class="demo-grid">
-                    <div class="demo-visual">
-                        <div class="news-form-container glass-panel">
-                            <form id="news-form">
-                                <div class="form-group">
-                                    <label>タイトル</label>
-                                    <input type="text" id="news-title" placeholder="例: Julesが進化しました" required>
-                                </div>
-                                <div class="form-group">
-                                    <label>概要</label>
-                                    <textarea id="news-desc" placeholder="ニュースの内容を短く入力..." required></textarea>
-                                </div>
-                                <div class="form-row">
-                                    <div class="form-group">
-                                        <label>タグ</label>
-                                        <input type="text" id="news-tag" placeholder="Tech, Release..." required>
-                                    </div>
-                                    <div class="form-group">
-                                        <label>重要度 (1-5)</label>
-                                        <input type="number" id="news-priority" min="1" max="5" value="3" required>
-                                    </div>
-                                </div>
-                                <button type="submit" class="btn btn-primary btn-full">ニュースを追加</button>
-                            </form>
-                        </div>
-                    </div>
-                    <div class="demo-info">
-                        <h3>ニュースページ生成</h3>
-                        <p>フォームから入力した情報を元に、動的にカードを生成します。重要度順にソートして、整理された情報を提示することも可能です。</p>
-                        <div id="news-list" class="news-list">
-                            <!-- News cards will be added here -->
-                        </div>
-                    </div>
-                </div>
+            <div class="use-case-card glass">
+                <i data-lucide="refresh-cw"></i>
+                <h3>リファクタ</h3>
+                <p>古いコードの整理や、パフォーマンス改善を自動化。</p>
             </div>
-        </section>
-
-        <!-- Section 5: Use Cases -->
-        <section id="use-cases" class="usecase-section fade-in-section">
-            <div class="container">
-                <h2 class="section-title">Julesの使いどころ</h2>
-                <div class="usecase-grid">
-                    <div class="usecase-card glass-card">
-                        <i data-lucide="layout"></i>
-                        <h4>UI修正のPRを出す</h4>
-                        <p>「このボタンの色を変えて」「スマホで見やすくして」といったUIの微調整を任せられます。</p>
-                    </div>
-                    <div class="usecase-card glass-card">
-                        <i data-lucide="code-2"></i>
-                        <h4>既存コードのリファクタ</h4>
-                        <p>「このファイルをよりクリーンに」「DRY原則に従って整理して」といったリファクタリングも得意です。</p>
-                    </div>
-                    <div class="usecase-card glass-card">
-                        <i data-lucide="file-text"></i>
-                        <h4>ドキュメント整備</h4>
-                        <p>コードの変更点に基づいたREADMEの更新や、コメントの追加を自動で行います。</p>
-                    </div>
-                    <div class="usecase-card glass-card">
-                        <i data-lucide="check-circle"></i>
-                        <h4>テストの追加</h4>
-                        <p>新機能に対して、正常系から異常系までのテストケースを自動で生成・追加します。</p>
-                    </div>
-                </div>
+            <div class="use-case-card glass">
+                <i data-lucide="file-text"></i>
+                <h3>ドキュメント</h3>
+                <p>READMEの整備や、コードコメントの自動生成。</p>
             </div>
-        </section>
-    </main>
+            <div class="use-case-card glass">
+                <i data-lucide="test-tube"></i>
+                <h3>テスト追加</h3>
+                <p>カバレッジ向上のための単体テスト作成もお任せ。</p>
+            </div>
+        </div>
+    </section>
 
-    <footer class="fade-in-section">
+    <footer>
         <div class="container">
-            <p>&copy; 2025 Google Jules Demo - <a href="#">ayatabi.net</a></p>
+            <p>© 2024 Google Jules Demo | <a href="#">ayatabi.net</a></p>
         </div>
     </footer>
 
     <script src="app.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
 </body>
 </html>
